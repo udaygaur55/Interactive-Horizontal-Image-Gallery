@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="jsproject.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="gallery-wrap">
+        <i id="backBtn" class="fa-solid fa-circle-chevron-left arrow"></i>
+        <div class="gallery">
+            <div>
+                <span><img src="draw-3583548_1280.webp" alt=""></span>
+                <span><img src="free-nature-images.jpg" alt=""></span>
+                <span><img src="halo-of-neon-ring-illuminated-in-the-stunning-landscape-of-yosemite.jpg" alt=""></span>
+            </div>
+            <div>
+                <span><img src="image-optimisation-scaled.jpg" alt=""></span>
+                <span><img src="pexels-photo-733853.jpeg" alt=""></span>
+                <span><img src="photo-1526779259212-939e64788e3c.jpeg" alt=""></span>
+            </div>
+        </div>
+        <i id="nextBtn" class="fa-solid fa-circle-chevron-right arrow"></i>
+    </div>
+
+    <script>
+
+        let scrollContainer = document.querySelector(".gallery");
+        let backBtn = document.getElementById("backBtn");
+        let nextBtn = document.getElementById("nextBtn");
+
+        scrollContainer.addEventListener("wheel", (evt) => {
+            evt.preventDefault();
+            scrollContainer.scrollLeft += evt.deltaY;
+            scrollContainer.style.scrollBehavior = "auto";
+        });
+
+        nextBtn.addEventListener("click", ()=>{
+            scrollContainer.style.scrollBehavior = "smooth";
+            scrollContainer.scrollLeft += 900;
+        });
+
+        backBtn.addEventListener("click", ()=>{
+            scrollContainer.style.scrollBehavior = "smooth";
+            scrollContainer.scrollLeft -= 900;
+        });
+    </script>
+</body>
+</html>
